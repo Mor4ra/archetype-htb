@@ -24,9 +24,6 @@ theme = "blowfish"
   defaultAppearance = "dark"
   autoSwitchAppearance = false
   enableSearch = true
-  # Footer: link to your X account, e.g. "https://x.com/yourname".
-  # Leave empty to hide the X button.
-  xURL = "https://x.com/Mor4ra"
 
   [params.header]
     layout = "mor4ra" # layouts/partials/header/mor4ra.html
