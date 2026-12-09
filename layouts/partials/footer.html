@@ -1,0 +1,11 @@
+<footer id="site-footer" class="m4-footer print:hidden">
+  <span class="m4-label">&copy; {{ now.Format "2006" }} {{ site.Title }}</span>
+  <nav class="m4-footer-links" aria-label="{{ i18n "nav.footer_menu" }}">
+    {{ with site.Params.githubURL }}<a class="m4-label" href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a>{{ end }}
+    {{ with site.Params.htbURL }}<a class="m4-label" href="{{ . }}" target="_blank" rel="noopener noreferrer">HTB profile</a>{{ end }}
+    {{ with site.Home.OutputFormats.Get "rss" }}<a class="m4-label" href="{{ .RelPermalink }}">RSS</a>{{ end }}
+  </nav>
+  {{ if templates.Exists "partials/extend-footer.html" }}
+    {{ partialCached "extend-footer.html" . }}
+  {{ end }}
+</footer>

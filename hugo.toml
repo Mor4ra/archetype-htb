@@ -1,16 +1,47 @@
 baseURL = "https://mor4ra.github.io/archetype-htb/"
+title = "mor4ra"
 theme = "blowfish"
 
-[[menu.main]]
-  name = "Home"
-  pageRef = "/"
-  weight = 1
-  [menu.main.params]
-    icon = "home"
+[outputs]
+  home = ["HTML", "RSS", "JSON"] # JSON feeds the search box
 
-[params.homepage]
-  layout = "page"
-  showRecent = true
-  showRecentItems = 5
-  showMoreLink = true
-  showMoreLinkDest = "/posts"
+[menus]
+  [[menus.main]]
+    name = "Writeups"
+    pageRef = "/posts"
+    weight = 1
+  [[menus.main]]
+    name = "Tags"
+    pageRef = "/tags"
+    weight = 2
+
+[params]
+  description = "Notes and writeups from Hack The Box machines."
+  defaultAppearance = "dark"
+  autoSwitchAppearance = false
+  enableSearch = true
+  # Footer links. Leave a value empty to hide that link.
+  githubURL = "https://github.com/Mor4ra"
+  htbURL = ""
+
+  [params.header]
+    layout = "mor4ra" # layouts/partials/header/mor4ra.html
+
+  [params.footer]
+    showAppearanceSwitcher = true
+    showScrollToTop = true
+
+  [params.homepage]
+    layout = "custom" # layouts/partials/home/custom.html
+    showRecentItems = 6
+
+  [params.article]
+    showTableOfContents = true
+    showAuthor = false
+    showWordCount = false
+    showReadingTime = true
+    showHeadingAnchors = true
+    showPagination = true
+
+  [params.list]
+    groupByYear = false

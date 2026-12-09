@@ -1,11 +1,14 @@
 ---
-title: HackTheBox Archetype Writeup
+title: "HackTheBox Archetype Writeup"
 date: 2026-09-13
-tags: ["Archetype | Windows", "Reconnaissance", "Initial Access", "Lateral Movement", "Post Exploitation", "Local Enumeration", "Privilege Escalation", "Conclusion"]
+machine: "Archetype"
+os: "Windows"
+difficulty: "Very easy"
+description: "Full compromise of Archetype: from an exposed SMB share, through a misconfigured MS SQL server, to administrator rights."
+tags: ["SMB", "MSSQL", "Impacket", "PrivEsc"]
 draft: false
 ---
 
-# Archetype | Windows
 This documentation attempts to explain the path to full system compromise on the 'Archetype' machine, from an exposed SMB share through a misconfigured MS SQL server to administrator privileges. Tools and techniques employed are detailed throughout.
 
 ## *Reconnaissance*
@@ -276,7 +279,7 @@ PS C:\Users\sql_svc>
 - Username: administrator
 - Passwd: MEGACORP_4dm1n!!
 
-#### *Privilege Escalation*
+## *Privilege Escalation*
 Having discovered the admin credentials, I used them to get a privileged PowerShell Session using `evil-winrm`.
 
 ```Bash
@@ -333,5 +336,5 @@ b91ccec3305e98240082d4474b848528
 
 
 
-# Conclusion.
+## *Conclusion*
 This machine showcases how service misconfiguration(and "bad housekeeping") can lead to system compromise. Service credentials were left in a readable file in a publicly accessible share, this gave an initial foothold on the system which allowed me to further enumerate the system and discover the administrator credentials.

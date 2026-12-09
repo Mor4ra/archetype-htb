@@ -1,0 +1,16 @@
+{{/* Home page: intro and a grid of writeup cards. */}}
+{{ $posts := where site.RegularPages "Type" "posts" }}
+<section class="m4-hero">
+  <div class="m4-label m4-accent">Hack The Box · Writeups</div>
+  <h1>{{ with .Params.headline }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}</h1>
+  {{ with .Content }}<div class="m4-lede">{{ . }}</div>{{ end }}
+</section>
+<div class="m4-rowbar">
+  <span class="m4-label">Latest writeups</span>
+  <span class="m4-label">{{ len $posts }} {{ cond (eq (len $posts) 1) "post" "posts" }}</span>
+</div>
+<div class="m4-grid">
+  {{ range first (site.Params.homepage.showRecentItems | default 6) $posts }}
+    {{ partial "m4-card.html" . }}
+  {{ end }}
+</div>

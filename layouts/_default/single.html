@@ -1,0 +1,56 @@
+{{ define "main" }}
+  {{ .Scratch.Set "scope" "single" }}
+  <article class="m4-post">
+    <header class="m4-post-head">
+      {{ with .Parent }}
+        <a class="m4-back m4-label" href="{{ .RelPermalink }}">← Back to writeups</a>
+      {{ end }}
+      <h1>{{ .Title | emojify }}</h1>
+    </header>
+
+    <div class="m4-meta">
+      <span class="m4-label">
+        {{- $bits := slice (.Date | time.Format ":date_medium") -}}
+        {{- if ne .ReadingTime 0 }}{{ $bits = $bits | append (printf "%d min read" .ReadingTime) }}{{ end -}}
+        {{- with .Params.os }}{{ $bits = $bits | append . }}{{ end -}}
+        {{- with .Params.difficulty }}{{ $bits = $bits | append . }}{{ end -}}
+        {{ delimit $bits " · " }}
+      </span>
+      {{ with .GetTerms "tags" }}
+        <div class="m4-chips">
+          {{ range . }}<a class="m4-chip m4-label" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+        </div>
+      {{ end }}
+    </div>
+
+    {{ $showToc := and (.Params.showTableOfContents | default (site.Params.article.showTableOfContents | default false)) (in .TableOfContents "<ul") }}
+    <div class="m4-post-body{{ if $showToc }} has-toc{{ end }}">
+      {{ if $showToc }}
+        <aside class="m4-toc print:hidden">
+          <details open>
+            <summary class="m4-label">On this page</summary>
+            {{ .TableOfContents }}
+          </details>
+          <script>
+            if (window.matchMedia("(max-width: 900px)").matches) {
+              document.currentScript.previousElementSibling.removeAttribute("open");
+            }
+          </script>
+        </aside>
+      {{ end }}
+      <div class="m4-content prose dark:prose-invert">
+        {{ .Content }}
+      </div>
+    </div>
+
+    {{ $others := first 2 (where (where site.RegularPages "Type" .Type) "Permalink" "ne" .Permalink) }}
+    {{ with $others }}
+      <footer class="m4-post-foot print:hidden">
+        <div class="m4-rowbar"><span class="m4-label">More writeups</span></div>
+        <div class="m4-grid">
+          {{ range . }}{{ partial "m4-card.html" . }}{{ end }}
+        </div>
+      </footer>
+    {{ end }}
+  </article>
+{{ end }}
