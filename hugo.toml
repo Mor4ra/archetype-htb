@@ -14,15 +14,19 @@ theme = "blowfish"
     name = "Tags"
     pageRef = "/tags"
     weight = 2
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 3
 
 [params]
   description = "Notes and writeups from Hack The Box machines."
   defaultAppearance = "dark"
   autoSwitchAppearance = false
   enableSearch = true
-  # Footer links. Leave a value empty to hide that link.
-  githubURL = "https://github.com/Mor4ra"
-  htbURL = ""
+  # Footer: link to your X account, e.g. "https://x.com/yourname".
+  # Leave empty to hide the X button.
+  xURL = ""
 
   [params.header]
     layout = "mor4ra" # layouts/partials/header/mor4ra.html

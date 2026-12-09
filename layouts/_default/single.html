@@ -1,5 +1,19 @@
 {{ define "main" }}
   {{ .Scratch.Set "scope" "single" }}
+  {{ if ne .Type "posts" }}
+    {{/* Plain pages such as About */}}
+    <article class="m4-post">
+      <header class="m4-post-head">
+        {{ with .Params.label }}<div class="m4-label m4-accent">{{ . }}</div>{{ end }}
+        <h1>{{ .Title | emojify }}</h1>
+      </header>
+      <div class="m4-post-body">
+        <div class="m4-content prose dark:prose-invert">
+          {{ .Content }}
+        </div>
+      </div>
+    </article>
+  {{ else }}
   <article class="m4-post">
     <header class="m4-post-head">
       {{ with .Parent }}
@@ -53,4 +67,5 @@
       </footer>
     {{ end }}
   </article>
+  {{ end }}
 {{ end }}

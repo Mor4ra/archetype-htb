@@ -257,21 +257,75 @@ body > header {
 
 /* 6. Footer ------------------------------------------------------------------ */
 .m4-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 28px 40px;
   border: 1px solid var(--m4-line);
   margin-bottom: 24px;
 }
-.m4-footer-links {
+.m4-footer-main {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 48px 40px;
 }
-.m4-footer a:hover {
+.m4-footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.m4-footer-mark {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--m4-fg);
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-decoration: none;
+}
+.m4-footer-mark svg {
   color: var(--m4-accent);
+}
+.m4-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--m4-line);
+  border-radius: 8px;
+  background: var(--m4-panel);
+  color: var(--m4-accent);
+}
+.m4-social:hover {
+  border-color: var(--m4-accent);
+}
+.m4-footer-tag {
+  max-width: 340px;
+  margin: 0;
+  color: var(--m4-muted);
+  line-height: 1.6;
+}
+.m4-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 24px;
+  background: var(--m4-accent);
+  color: var(--m4-on-accent);
+  font-family: var(--m4-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.m4-footer-bar a {
+  color: inherit;
+  text-decoration: none;
+}
+.m4-footer-bar a:hover {
+  text-decoration: underline;
 }
 
 /* 7. Shared bits ------------------------------------------------------------- */
@@ -563,7 +617,7 @@ body > header {
   .m4-meta,
   .m4-rowbar,
   .m4-content,
-  .m4-footer {
+  .m4-footer-main {
     padding-left: 20px;
     padding-right: 20px;
   }
