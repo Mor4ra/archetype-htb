@@ -266,7 +266,7 @@ body > header {
   justify-content: space-between;
   align-items: flex-start;
   gap: 32px;
-  padding: 48px 40px 12px;
+  padding: 48px 40px 32px;
 }
 .m4-footer-brand {
   display: flex;
