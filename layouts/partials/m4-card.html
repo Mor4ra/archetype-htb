@@ -1,0 +1,13 @@
+{{/* One writeup card. Uses front matter: os, difficulty, description. */}}
+<a class="m4-card" href="{{ .RelPermalink }}">
+  <div class="m4-card-top">
+    <span class="m4-label m4-accent">{{ delimit (slice (.Params.os | default "") (.Params.difficulty | default "") | complement (slice "")) " · " }}</span>
+    <span class="m4-label">{{ .Date | time.Format ":date_medium" }}</span>
+  </div>
+  <h2>{{ .Params.machine | default .LinkTitle }}</h2>
+  <p>{{ .Description | default (.Summary | plainify | truncate 180) }}</p>
+  <div class="m4-card-bottom">
+    <span class="m4-label">{{ .ReadingTime }} min read</span>
+    <span class="m4-label m4-accent">Read →</span>
+  </div>
+</a>

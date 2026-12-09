@@ -1,12 +1,15 @@
 ---
-title: HackTheBox Responder Writeup.
+title: "HackTheBox Responder Writeup"
 date: 2026-09-10
-tags: ["Overview", "Enumeration", "Exploitation", "Cracking the Hash", "Gaining Access", "Post-Exploitation", "Conclusion"]
+machine: "Responder"
+os: "Windows"
+difficulty: "Very easy"
+description: "A file inclusion bug is used to capture user credentials with Responder, then turned into a remote PowerShell session."
+tags: ["LFI", "NTLM", "Responder", "WinRM"]
 draft: false
 ---
 
 
-# Responder | Windows
 
 ## *Overview*
 Responder is a windows machine(server to be specific) that showcases how a file inclusion vulnerability can be leveraged to capture user credentials via Responder and use them to get a remote PowerShell session on the machine.
